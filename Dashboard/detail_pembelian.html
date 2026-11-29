@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="referrer" content="no-referrer">
+  <title>Detail Pesanan - BagMade.ID</title>
+  <link rel="stylesheet" href="ringkasan.css?v=10">
+</head>
+<body data-halaman="detail">
+
+  <div class="wadahUtama">
+    <aside class="sidebar">
+      <div class="Logo">
+        <div class="bingkaiLogo">
+          <img src="https://lh3.googleusercontent.com/pw/AP1GczP9BzaoxveuD6I7KdV3UGe9rPxLsf0n3RD-QO8b1qwJhsmuGClp14-beVSubNQTBL7YgeMLhk3hhfZ_baVFasHD-oigjVLqc51xsQ8jfkF4iVgIBWPNVErz9cy614YfRn7BiRP3NbXEHrYmhO7xTTlTiQ=w500-h500-s-no-gm?authuser=0" alt="Logo BagMade.ID">
+        </div>
+        <h1>BagMade.ID</h1>
+      </div>
+
+      <nav class="Navbar">
+        <a href="ringkasan.html" class="itemNavbar aktif">
+          <img src="https://api.iconify.design/lucide/layout-dashboard.svg?color=%23ffffff" alt="Ringkasan Dashboard" class="ikonNavbar">
+          <span>Ringkasan Dashboard</span>
+        </a>
+        <a href="../kelola_produk/kelola_produk.html" class="itemNavbar">
+          <img src="https://api.iconify.design/lucide/shopping-bag.svg?color=%23ffffff" alt="Kelola Produk" class="ikonNavbar">
+          <span>Kelola Produk</span>
+        </a>
+        <a href="../kelola_transaksi/kelola_transaksi.html" class="itemNavbar">
+          <img src="https://api.iconify.design/lucide/file-text.svg?color=%23ffffff" alt="Kelola Transaksi" class="ikonNavbar">
+          <span>Kelola Transaksi</span>
+        </a>
+        <a href="../kelola_akun/kelola_akun.html" class="itemNavbar">
+          <img src="https://api.iconify.design/lucide/users.svg?color=%23ffffff" alt="Kelola Akun" class="ikonNavbar">
+          <span>Kelola Akun</span>
+        </a>
+        <a href="../laporan_penjualan/laporan_penjualan.html" class="itemNavbar">
+          <img src="https://api.iconify.design/lucide/wallet.svg?color=%23ffffff" alt="Laporan Penjualan" class="ikonNavbar">
+          <span>Laporan Penjualan</span>
+        </a>
+      </nav>
+
+      <div class="bawahNavbar">
+        <a href="../halaman_login/login.html" class="itemNavbar tombolKeluar">
+          <img src="https://api.iconify.design/lucide/log-out.svg?color=%23ffffff" alt="Logout" class="ikonNavbar">
+          <span>Logout</span>
+        </a>
+      </div>
+    </aside>
+
+    <main class="mainContent">
+      <div class="atasDetail">
+        <a href="ringkasan.html" class="tombolKembali">
+          <img src="https://api.iconify.design/lucide/arrow-left.svg?color=%235e2704" alt="Kembali">
+          <span>Kembali ke Dashboard</span>
+        </a>
+      </div>
+
+      <header class="detailHeader">
+        <div>
+          <h2>Detail Pesanan <span id="detailKodePesanan" class="sorotId">#BM1009</span></h2>
+          <p>Rincian produk, harga satuan, jumlah unit, dan status pembayaran pesanan</p>
+        </div>
+        <span class="badgeStatus" id="detailStatusPesanan">-</span>
+      </header>
+
+      <section class="kartuDetail">
+        <div class="gridInfo">
+          <div class="barisInfo">
+            <span class="judulInfo">
+              <img src="https://api.iconify.design/lucide/user.svg?color=%235e2704" alt="Penerima">
+              Nama Penerima
+            </span>
+            <span class="isiInfo" id="detailPenerima">-</span>
+          </div>
+
+          <div class="barisInfo">
+            <span class="judulInfo">
+              <img src="https://api.iconify.design/lucide/calendar.svg?color=%235e2704" alt="Tanggal">
+              Tanggal Pesanan
+            </span>
+            <span class="isiInfo" id="detailTanggal">-</span>
+          </div>
+
+          <div class="barisInfo">
+            <span class="judulInfo">
+              <img src="https://api.iconify.design/lucide/credit-card.svg?color=%235e2704" alt="Pembayaran">
+              Pembayaran
+            </span>
+            <span class="isiInfo" id="detailPembayaran">-</span>
+          </div>
+
+          <div class="barisInfo">
+            <span class="judulInfo">
+              <img src="https://api.iconify.design/lucide/package.svg?color=%235e2704" alt="Total Barang">
+              Total Barang
+            </span>
+            <span class="isiInfo" id="detailJumlah">-</span>
+          </div>
+
+          <div class="barisInfo">
+            <span class="judulInfo">
+              <img src="https://api.iconify.design/lucide/truck.svg?color=%235e2704" alt="Ongkos Kirim">
+              Ongkos Kirim
+            </span>
+            <span class="isiInfo" id="detailOngkir">-</span>
+          </div>
+
+          <div class="barisInfo">
+            <span class="judulInfo">
+              <img src="https://api.iconify.design/lucide/wallet.svg?color=%235e2704" alt="Total Tagihan">
+              Total Tagihan
+            </span>
+            <span class="isiInfo sorotId" id="detailTagihan">-</span>
+          </div>
+
+          <div class="barisInfo barisAlamat">
+            <span class="judulInfo">
+              <img src="https://api.iconify.design/lucide/map-pin.svg?color=%235e2704" alt="Alamat">
+              Alamat Lengkap Pengiriman
+            </span>
+            <span class="isiInfo" id="detailAlamat">-</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="bagianTabel">
+        <div class="atasTabel">
+          <h3>Detail Pesanan Produk</h3>
+        </div>
+
+        <div class="wadahTabel">
+          <div class="geserTabel">
+            <table class="tabelData tabelDetail">
+              <thead>
+                <tr>
+                  <th>No</th>
+                  <th>Produk</th>
+                  <th>Harga Satuan</th>
+                  <th>Jumlah</th>
+                  <th>Subtotal</th>
+                </tr>
+              </thead>
+              <tbody id="isiTabelDetail">
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="ringkasan.js?v=10"></script>
+</body>
+</html>

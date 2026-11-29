@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="referrer" content="no-referrer">
+  <title>Kelola Produk - BagMade.ID</title>
+  <link rel="stylesheet" href="kelola_produk.css?v=10">
+</head>
+<body>
+
+  <div class="wadahUtama">
+    <aside class="sidebar">
+      <div class="Logo">
+        <div class="bingkaiLogo">
+          <img src="https://lh3.googleusercontent.com/pw/AP1GczP9BzaoxveuD6I7KdV3UGe9rPxLsf0n3RD-QO8b1qwJhsmuGClp14-beVSubNQTBL7YgeMLhk3hhfZ_baVFasHD-oigjVLqc51xsQ8jfkF4iVgIBWPNVErz9cy614YfRn7BiRP3NbXEHrYmhO7xTTlTiQ=w500-h500-s-no-gm?authuser=0" alt="Logo BagMade.ID">
+        </div>
+        <h1>BagMade.ID</h1>
+      </div>
+
+      <nav class="Navbar">
+        <a href="../Ringkasan_dashboard/ringkasan.html" class="itemNavbar">
+          <img src="https://api.iconify.design/lucide/layout-dashboard.svg?color=%23ffffff" alt="Ringkasan Dashboard" class="ikonNavbar">
+          <span>Ringkasan Dashboard</span>
+        </a>
+        <a href="kelola_produk.html" class="itemNavbar aktif">
+          <img src="https://api.iconify.design/lucide/shopping-bag.svg?color=%23ffffff" alt="Kelola Produk" class="ikonNavbar">
+          <span>Kelola Produk</span>
+        </a>
+        <a href="../kelola_transaksi/kelola_transaksi.html" class="itemNavbar">
+          <img src="https://api.iconify.design/lucide/file-text.svg?color=%23ffffff" alt="Kelola Transaksi" class="ikonNavbar">
+          <span>Kelola Transaksi</span>
+        </a>
+        <a href="../kelola_akun/kelola_akun.html" class="itemNavbar">
+          <img src="https://api.iconify.design/lucide/users.svg?color=%23ffffff" alt="Kelola Akun" class="ikonNavbar">
+          <span>Kelola Akun</span>
+        </a>
+        <a href="../laporan_penjualan/laporan_penjualan.html" class="itemNavbar">
+          <img src="https://api.iconify.design/lucide/wallet.svg?color=%23ffffff" alt="Laporan Penjualan" class="ikonNavbar">
+          <span>Laporan Penjualan</span>
+        </a>
+      </nav>
+
+      <div class="bawahNavbar">
+        <a href="../halaman_login/login.html" class="itemNavbar tombolKeluar">
+          <img src="https://api.iconify.design/lucide/log-out.svg?color=%23ffffff" alt="Logout" class="ikonNavbar">
+          <span>Logout</span>
+        </a>
+      </div>
+    </aside>
+
+    <main class="mainContent">
+      <header class="judulHalaman">
+        <h2>Kelola Produk</h2>
+        <p>Kelola data produk tas handmade, kategori, harga, stok, dan deskripsi perawatan</p>
+      </header>
+
+      <section class="bagianTabel">
+        <div class="atasTabel">
+          <h3>Daftar Produk</h3>
+        </div>
+
+        <div class="filterBar">
+          <div class="searchBox">
+            <img src="https://api.iconify.design/lucide/search.svg?color=%23666666" alt="Cari" class="ikonCari">
+            <input type="text" id="inputCari" placeholder="Cari nama, kategori, deskripsi...">
+          </div>
+
+          <div class="filterKategori" id="filterKategori">
+            <button type="button" class="buttonFilter aktif" data-kategori="0">Semua</button>
+            <button type="button" class="buttonFilter" data-kategori="1">Tas Jinjing</button>
+            <button type="button" class="buttonFilter" data-kategori="2">Tas Selempang</button>
+            <button type="button" class="buttonFilter" data-kategori="3">Tas Tangan</button>
+            <button type="button" class="buttonFilter" data-kategori="4">Tas Rajut</button>
+          </div>
+
+          <button type="button" class="buttonTambah" id="buttonTambahProduk" title="Tambah Produk Baru">
+            <img src="https://api.iconify.design/lucide/plus.svg?color=%23ffffff" alt="Tambah" class="ikonButton">
+            <span>Tambah Produk</span>
+          </button>
+        </div>
+
+        <div class="wadahTabel">
+          <div class="geserTabel">
+            <table class="tabelData">
+              <thead>
+                <tr>
+                  <th>ID Produk</th>
+                  <th>Foto Produk</th>
+                  <th>Nama &amp; Deskripsi</th>
+                  <th>Kategori</th>
+                  <th>Harga</th>
+                  <th>Stok</th>
+                  <th>Menu</th>
+                </tr>
+              </thead>
+              <tbody id="isiTabelProduk">
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="pagination">
+          <button class="buttonPage" type="button">
+            <img src="https://api.iconify.design/lucide/chevron-left.svg?color=%23333333" alt="Sebelumnya" class="ikonHalaman">
+          </button>
+          <button class="buttonPage aktif" type="button">1</button>
+          <button class="buttonPage" type="button">
+            <img src="https://api.iconify.design/lucide/chevron-right.svg?color=%23333333" alt="Berikutnya" class="ikonHalaman">
+          </button>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div class="modalOverlay" id="modalProduk">
+    <div class="modalBox modalProduk">
+      <div class="modalHeader">
+        <div>
+          <h4 id="judulModal">Tambah Produk Baru</h4>
+          <p class="modalSubtitle" id="subjudulModal">Lengkapi data produk sesuai struktur katalog BagMade.ID.</p>
+        </div>
+        <button type="button" class="buttonClose" id="buttonCloseModal" title="Tutup">
+          <img src="https://api.iconify.design/lucide/x.svg?color=%23555555" alt="Tutup">
+        </button>
+      </div>
+
+      <form id="formProduk" novalidate>
+        <input type="hidden" id="editIndex">
+
+        <div class="formLayout">
+          <div class="kolomUpload">
+            <label class="labelForm">Foto Produk</label>
+
+            <div class="uploadBox" id="uploadBox">
+              <input type="file" id="inputFoto" accept="image/*" hidden>
+
+              <div class="uploadPlaceholder" id="uploadPlaceholder">
+                <div class="uploadIcon">
+                  <img src="https://api.iconify.design/lucide/image.svg?color=%235e2704" alt="Upload Foto">
+                </div>
+                <p class="uploadTitle">Klik / seret foto</p>
+                <span class="uploadHint">JPG, PNG, WEBP (Maks. 2MB)</span>
+              </div>
+
+              <img src="" alt="Preview Foto Produk" class="previewImg" id="previewImg">
+
+              <div class="overlayFoto">
+                <img src="https://api.iconify.design/lucide/camera.svg?color=%23ffffff" alt="Ganti">
+                <span>Ganti Foto</span>
+              </div>
+            </div>
+
+            <button type="button" class="buttonHapusFoto" id="buttonHapusFoto">
+              <img src="https://api.iconify.design/lucide/trash-2.svg?color=%23d93838" alt="Hapus Foto">
+              <span>Hapus Foto</span>
+            </button>
+          </div>
+
+          <div class="kolomInput">
+            <div class="formGroup">
+              <label for="inputNama" class="labelForm">Nama Produk</label>
+              <input
+                type="text"
+                id="inputNama"
+                class="inputField"
+                maxlength="150"
+                placeholder="Contoh: Tas Rajut Selempang Mini Handmade"
+                required
+              >
+            </div>
+
+            <div class="formGroup">
+              <label for="inputKategori" class="labelForm">Kategori</label>
+              <select id="inputKategori" class="inputField" required>
+                <option value="" disabled selected>Pilih kategori produk</option>
+                <option value="1">Tas Jinjing</option>
+                <option value="2">Tas Selempang</option>
+                <option value="3">Tas Tangan</option>
+                <option value="4">Tas Rajut</option>
+              </select>
+            </div>
+
+            <div class="barisDuaKolom">
+              <div class="formGroup">
+                <label for="inputHarga" class="labelForm">Harga Satuan</label>
+                <div class="priceBox">
+                  <span class="pricePrefix">Rp</span>
+                  <input
+                    type="text"
+                    id="inputHarga"
+                    inputmode="numeric"
+                    placeholder="349.000"
+                    required
+                  >
+                </div>
+              </div>
+
+              <div class="formGroup">
+                <label for="inputStok" class="labelForm">Stok Tersedia</label>
+                <input
+                  type="number"
+                  id="inputStok"
+                  class="inputField"
+                  min="0"
+                  placeholder="Contoh: 15"
+                  required
+                >
+              </div>
+            </div>
+
+            <div class="formGroup">
+              <label for="inputDeskripsi" class="labelForm">Deskripsi &amp; Perawatan</label>
+              <textarea
+                id="inputDeskripsi"
+                class="inputField inputTextarea"
+                rows="3"
+                placeholder="Tulis bahan tas, ukuran, dan cara perawatannya..."
+                required
+              ></textarea>
+            </div>
+
+            <p class="errorMsg" id="pesanError"></p>
+          </div>
+        </div>
+
+        <div class="modalActions">
+          <button type="button" class="buttonBatal" id="buttonBatalModal">Batal</button>
+          <button type="submit" class="buttonSimpan" id="buttonSimpanModal">Tambahkan</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="modalOverlay" id="modalHapus">
+    <div class="modalBox modalHapus">
+      <div class="ikonHapus">
+        <img src="https://api.iconify.design/lucide/trash-2.svg?color=%23d93838" alt="Hapus">
+      </div>
+      <h4>Hapus Produk?</h4>
+      <p class="teksHapus">
+        Produk <strong id="namaProdukHapus"></strong> akan dihapus dari daftar. Tindakan ini tidak bisa dibatalkan.
+      </p>
+      <div class="aksiHapus">
+        <button type="button" class="buttonBatalHapus" id="buttonBatalHapus">Batal</button>
+        <button type="button" class="buttonKonfirmHapus" id="buttonKonfirmHapus">Ya, Hapus</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toastNotif" id="toastNotif">
+    <img src="https://api.iconify.design/lucide/check-circle.svg?color=%234ade80" alt="Berhasil">
+    <span id="toastText">Produk berhasil disimpan</span>
+  </div>
+
+  <script src="kelola_produk.js?v=11"></script>
+</body>
+</html>

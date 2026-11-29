@@ -1,0 +1,528 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Tahoma, Verdana, sans-serif;
+}
+
+body {
+  background-color: #f4f4f4;
+  color: black;
+}
+
+.wadahUtama {
+  display: flex;
+  min-height: 100vh;
+}
+
+.sidebar {
+  width: 240px;
+  background-color: #5e2704;
+  color: white;
+  display: flex;
+  flex-direction: column;
+  padding: 25px 16px 20px;
+  position: fixed;
+  top: 0;
+  left: 0;
+  bottom: 0;
+}
+
+.Logo {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: 28px;
+}
+
+.bingkaiLogo {
+  width: 68px;
+  height: 68px;
+  border-radius: 50%;
+  overflow: hidden;
+  background-color: white;
+  margin-bottom: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.bingkaiLogo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scale(1.6);
+}
+
+.Logo h1 {
+  font-size: 18px;
+  font-weight: bold;
+}
+
+.Navbar {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.itemNavbar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: white;
+  text-decoration: none;
+  padding: 10px 14px;
+  border-radius: 25px;
+  font-size: 14px;
+}
+
+.ikonNavbar {
+  width: 20px;
+  height: 20px;
+  object-fit: contain;
+  filter: brightness(0) invert(1);
+}
+
+.itemNavbar:hover,
+.itemNavbar.aktif {
+  background-color: #ac7f5e;
+}
+
+.bawahNavbar {
+  margin-top: auto;
+  padding-top: 16px;
+}
+
+.tombolKeluar:hover {
+  background-color: #ac7f5e;
+}
+
+.mainContent {
+  flex: 1;
+  margin-left: 240px;
+  padding: 28px 34px;
+}
+
+.judulHalaman {
+  margin-bottom: 22px;
+}
+
+.judulHalaman h2 {
+  font-size: 22px;
+  font-weight: 600;
+  color: black;
+  margin-bottom: 4px;
+}
+
+.judulHalaman p {
+  font-size: 13px;
+  color: gray;
+}
+
+.kotakRingkasan {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin-bottom: 26px;
+}
+
+.cardInfo {
+  background-color: white;
+  border: 1px solid #e5e5e5;
+  border-radius: 8px;
+  padding: 16px 18px;
+}
+
+.atasKartu {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.ikonInfo {
+  width: 28px;
+  height: 28px;
+  border-radius: 6px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ikonInfo img {
+  width: 16px;
+  height: 16px;
+  object-fit: contain;
+}
+
+.labelInfo {
+  font-size: 13px;
+  color: black;
+  font-weight: 500;
+}
+
+.angkaInfo {
+  font-size: 22px;
+  font-weight: bold;
+  color: black;
+}
+
+.atasTabel {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+  gap: 12px;
+}
+
+.atasTabel h3 {
+  font-size: 17px;
+  font-weight: 600;
+  color: black;
+}
+
+.searchBox {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background-color: white;
+  border: 1px solid #d5d5d5;
+  padding: 7px 12px;
+  border-radius: 6px;
+  width: 240px;
+}
+
+.searchBox:focus-within {
+  border-color: #5e2704;
+}
+
+.ikonCari {
+  width: 14px;
+  height: 14px;
+  object-fit: contain;
+}
+
+.searchBox input {
+  border: none;
+  outline: none;
+  width: 100%;
+  font-size: 13px;
+  color: black;
+}
+
+.wadahTabel {
+  background-color: white;
+  border: 1px solid #e5e5e5;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.geserTabel {
+  overflow-x: auto;
+}
+
+.tabelData {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 740px;
+}
+
+.tabelData thead th {
+  background-color: #5e2704;
+  color: white;
+  font-size: 13px;
+  font-weight: 600;
+  text-align: center;
+  padding: 12px 14px;
+  border: none;
+  white-space: nowrap;
+}
+
+.tabelData tbody tr {
+  background-color: white;
+}
+
+.tabelData tbody tr:nth-child(even) {
+  background-color: #f9f9f9;
+}
+
+.tabelData tbody tr:hover {
+  background-color: #f3ece7;
+}
+
+.tabelData tbody td {
+  padding: 12px 14px;
+  font-size: 13px;
+  vertical-align: middle;
+  border: none;
+}
+
+.idBeli {
+  font-weight: 600;
+  color: #5e2704;
+  white-space: nowrap;
+  text-align: center;
+}
+
+.namaPembeli {
+  font-weight: 500;
+  white-space: nowrap;
+  text-align: center;
+  color: black;
+}
+
+.kolomAlamat {
+  max-width: 225px;
+  font-size: 12px;
+  line-height: 1.45;
+  color:black;
+  text-align: left;
+}
+
+.kolomTanggal {
+  white-space: nowrap;
+  color: black;
+  text-align: center;
+  font-size: 12.5px;
+}
+
+.linkProduk {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  color: black;
+  max-width: 245px;
+  margin: 0 auto;
+}
+
+.linkProduk img {
+  width: 42px;
+  height: 42px;
+  border-radius: 6px;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+.infoProduk {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 3px;
+  text-align: left;
+}
+
+.namaProduk {
+  font-size: 12px;
+  font-weight: 300;
+  line-height: 1.35;
+  color: black;
+}
+
+.ketProduk {
+  font-size: 11px;
+  font-weight: 600;
+  color: #5e2704;
+}
+
+.linkProduk:hover .ketProduk {
+  text-decoration: underline;
+}
+
+.hargaTotal {
+  font-weight: 600;
+  color: black;
+  white-space: nowrap;
+  text-align: center;
+}
+
+.dataKosong {
+  text-align: center;
+  padding: 24px;
+  color: #666666;
+}
+
+.pagination {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 6px;
+  margin-top: 14px;
+}
+
+.buttonPage {
+  width: 32px;
+  height: 32px;
+  border: 1px solid #d5d5d5;
+  border-radius: 6px;
+  background-color: white;
+  color: black;
+  font-size: 13px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ikonHalaman {
+  width: 12px;
+  height: 12px;
+  object-fit: contain;
+}
+
+.buttonPage:hover {
+  background-color: #f3ece7;
+  border-color: #5e2704;
+}
+
+.buttonPage.aktif {
+  background-color: #5e2704;
+  border-color: #5e2704;
+  color: white;
+}
+
+.atasDetail {
+  margin-bottom: 14px;
+}
+
+.tombolKembali {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  text-decoration: none;
+  color: #5e2704;
+  background-color: white;
+  border: 1px solid #d5d5d5;
+  padding: 7px 14px;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.tombolKembali img {
+  width: 14px;
+  height: 14px;
+  object-fit: contain;
+}
+
+.tombolKembali:hover {
+  background-color: #f3ece7;
+  border-color: #5e2704;
+}
+
+.detailHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 18px;
+}
+
+.detailHeader h2 {
+  font-size: 22px;
+  font-weight: 600;
+  margin-bottom: 3px;
+}
+
+.detailHeader p {
+  font-size: 13px;
+  color: gray;
+}
+
+.sorotId {
+  color: #5e2704;
+  font-weight: 600;
+}
+
+.badgeStatus {
+  background-color: #f3ece7;
+  color: #5e2704;
+  border: 1px solid #e2d3c8;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 6px 14px;
+  border-radius: 6px;
+  white-space: nowrap;
+}
+
+.kartuDetail {
+  background-color: white;
+  border: 1px solid #e5e5e5;
+  border-radius: 8px;
+  padding: 18px 20px;
+  margin-bottom: 20px;
+}
+
+.gridInfo {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px 24px;
+}
+
+.barisInfo {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.barisAlamat {
+  grid-column: 1 / -1;
+  padding-top: 12px;
+  border-top: 1px solid #eeeeee;
+}
+
+.judulInfo {
+  font-size: 12px;
+  color:black;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.judulInfo img {
+  width: 14px;
+  height: 14px;
+  object-fit: contain;
+}
+
+.isiInfo {
+  font-size: 13.5px;
+  font-weight: 500;
+  color: black;
+}
+
+.tabelDetail .rataTengah {
+  text-align: center;
+}
+
+.selProdukDetail {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.selProdukDetail img {
+  width: 48px;
+  height: 48px;
+  border-radius: 6px;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+.judulProdukDetail {
+  font-size: 13px;
+  font-weight: 600;
+  color: black;
+  margin-bottom: 2px;
+}
+
+.varianProduk {
+  font-size: 12px;
+  color: #666666;
+}
+
+.jumlahBeli {
+  font-weight: 600;
+  font-size: 13px;
+  color: #5e2704;
+}

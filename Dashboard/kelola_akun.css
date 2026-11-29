@@ -1,0 +1,804 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Tahoma, Verdana, sans-serif;
+}
+
+body {
+  background-color: #f4f4f4;
+  color: black;
+}
+
+.wadahUtama {
+  display: flex;
+  min-height: 100vh;
+}
+
+.sidebar {
+  width: 240px;
+  background-color: #5e2704;
+  color: white;
+  display: flex;
+  flex-direction: column;
+  padding: 25px 16px 20px;
+  position: fixed;
+  top: 0;
+  left: 0;
+  bottom: 0;
+}
+
+.Logo {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: 28px;
+}
+
+.bingkaiLogo {
+  width: 68px;
+  height: 68px;
+  border-radius: 50%;
+  overflow: hidden;
+  background-color: white;
+  margin-bottom: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.bingkaiLogo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scale(1.6);
+}
+
+.Logo h1 {
+  font-size: 18px;
+  font-weight: bold;
+}
+
+.Navbar {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.itemNavbar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: white;
+  text-decoration: none;
+  padding: 10px 14px;
+  border-radius: 25px;
+  font-size: 14px;
+}
+
+.ikonNavbar {
+  width: 20px;
+  height: 20px;
+  object-fit: contain;
+  filter: brightness(0) invert(1);
+}
+
+.itemNavbar:hover,
+.itemNavbar.aktif {
+  background-color: #ac7f5e;
+}
+
+.bawahNavbar {
+  margin-top: auto;
+  padding-top: 16px;
+}
+
+.tombolKeluar:hover {
+  background-color: #ac7f5e;
+}
+
+.mainContent {
+  flex: 1;
+  margin-left: 240px;
+  padding: 28px 34px;
+}
+
+.judulHalaman {
+  margin-bottom: 22px;
+}
+
+.judulHalaman h2 {
+  font-size: 22px;
+  font-weight: 600;
+  color: black;
+  margin-bottom: 4px;
+}
+
+.judulHalaman p {
+  font-size: 13px;
+  color:gray;
+}
+
+.atasTabel {
+  margin-bottom: 12px;
+}
+
+.atasTabel h3 {
+  font-size: 17px;
+  font-weight: 600;
+  color: black;
+}
+
+.filterBar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.searchBox {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background-color: white;
+  border: 1px solid #d5d5d5;
+  padding: 7px 12px;
+  border-radius: 6px;
+  width: 225px;
+}
+
+.searchBox:focus-within {
+  border-color: #5e2704;
+}
+
+.ikonCari {
+  width: 14px;
+  height: 14px;
+  object-fit: contain;
+}
+
+.searchBox input {
+  border: none;
+  outline: none;
+  width: 100%;
+  font-size: 13px;
+  color: black;
+}
+
+.filterStatus {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.buttonFilter {
+  border: 1px solid #d5d5d5;
+  background-color: white;
+  color: #555555;
+  font-size: 12.5px;
+  padding: 7px 14px;
+  border-radius: 20px;
+  cursor: pointer;
+}
+
+.buttonFilter:hover {
+  background-color: #f3ece7;
+  border-color: #5e2704;
+  color: #5e2704;
+}
+
+.buttonFilter.aktif {
+  background-color: #5e2704;
+  border-color: #5e2704;
+  color: white;
+  font-weight: 600;
+}
+
+.buttonTambah {
+  margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background-color: #5e2704;
+  color: white;
+  border: none;
+  padding: 8px 15px;
+  border-radius: 6px;
+  font-size: 13px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.buttonTambah:hover {
+  background-color: #4a1e03;
+}
+
+.ikonButton {
+  width: 15px;
+  height: 15px;
+  object-fit: contain;
+}
+
+.wadahTabel {
+  background-color: white;
+  border: 1px solid #e5e5e5;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.geserTabel {
+  overflow-x: auto;
+}
+
+.tabelData {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 860px;
+}
+
+.tabelData thead th {
+  background-color: #5e2704;
+  color: white;
+  font-size: 13px;
+  font-weight: 600;
+  text-align: center;
+  padding: 12px 14px;
+  border: none;
+  white-space: nowrap;
+}
+
+.tabelData tbody tr {
+  background-color: white;
+}
+
+.tabelData tbody tr:nth-child(even) {
+  background-color: #f9f9f9;
+}
+
+.tabelData tbody tr:hover {
+  background-color: #f3ece7;
+}
+
+.tabelData tbody tr.barisNonaktif td:not(:last-child) {
+  opacity: 0.55;
+}
+
+.tabelData tbody td {
+  padding: 12px 14px;
+  font-size: 13px;
+  vertical-align: middle;
+  border: none;
+  text-align: center;
+}
+
+.idUser {
+  font-weight: 600;
+  color: #5e2704;
+  white-space: nowrap;
+}
+
+.selUser {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-align: left;
+  min-width: 205px;
+}
+
+.avatarUser {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1px solid #e2d3c8;
+  object-fit: cover;
+  padding: 5px;
+  flex-shrink: 0;
+}
+
+.avatarUser.fotoCustom {
+  padding: 0;
+}
+
+.namaUser {
+  font-weight: 600;
+  color: black;
+  font-size: 13px;
+}
+
+.metaUser {
+  font-size: 11.5px;
+  color:black;
+  margin-top: 2px;
+}
+
+.emailUser {
+  color:black;
+  white-space: nowrap;
+}
+
+.teleponUser {
+  color: black;
+  white-space: nowrap;
+}
+
+.badgeRole {
+  display: inline-block;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: 6px;
+  white-space: nowrap;
+}
+
+.roleCustomer {
+  color: #5e2704;
+}
+
+.roleAdmin {
+  color: #1a73e8;
+}
+
+.badgeStatus {
+  display: inline-block;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 4px 12px;
+  border-radius: 6px;
+  white-space: nowrap;
+}
+
+.statusAktif {
+  color: #1f7a44;
+}
+
+.statusNonaktif {
+  color: #d93838;
+}
+
+.buttonAksi {
+  width: 32px;
+  height: 32px;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.buttonAksi img {
+  width: 16px;
+  height: 16px;
+  object-fit: contain;
+}
+
+.buttonNonaktif {
+  border-color: #f5c6c6;
+}
+
+.buttonNonaktif:hover {
+  border-color: #d93838;
+  background-color: #d93838;
+}
+
+.buttonNonaktif:hover img {
+  filter: brightness(0) invert(1);
+}
+
+.buttonAktif {
+  background-color: #e6f5ec;
+  border-color: #b7e4c7;
+}
+
+.buttonAktif:hover {
+  border-color: #1f7a44;
+}
+
+.buttonAktif:hover img {
+  filter: brightness(0) invert(1);
+}
+
+.dataKosong {
+  text-align: center;
+  padding: 24px;
+  color: #666666;
+}
+
+.pagination {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 6px;
+  margin-top: 14px;
+}
+
+.buttonPage {
+  width: 32px;
+  height: 32px;
+  border: 1px solid #d5d5d5;
+  border-radius: 6px;
+  background-color: white;
+  color: black;
+  font-size: 13px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ikonHalaman {
+  width: 12px;
+  height: 12px;
+  object-fit: contain;
+}
+
+.buttonPage:hover {
+  background-color: #f3ece7;
+  border-color: #5e2704;
+}
+
+.buttonPage.aktif {
+  background-color: #5e2704;
+  border-color: #5e2704;
+  color: white;
+}
+
+.modalOverlay {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(0, 0, 0, 0.45);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  z-index: 100;
+}
+
+.modalOverlay.show {
+  display: flex;
+}
+
+.modalBox {
+  background-color: white;
+  width: 100%;
+  border: 1px solid #dddddd;
+  border-radius: 10px;
+}
+
+.modalAkun {
+  max-width: 620px;
+  padding: 24px 26px;
+  max-height: 92vh;
+  overflow-y: auto;
+}
+
+.modalHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  margin-bottom: 18px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid #eeeeee;
+}
+
+.modalHeader h4 {
+  font-size: 17px;
+  font-weight: 600;
+  color: black;
+}
+
+.modalSubtitle {
+  font-size: 12.5px;
+  color: #666666;
+  margin-top: 3px;
+}
+
+.buttonClose {
+  border: 1px solid #e0e0e0;
+  background-color: #f7f7f7;
+  width: 30px;
+  height: 30px;
+  border-radius: 6px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.buttonClose img {
+  width: 15px;
+  height: 15px;
+}
+
+.buttonClose:hover {
+  background-color: #f3ece7;
+  border-color: #5e2704;
+}
+
+.barisAvatar {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 16px;
+  padding: 12px;
+  background-color: #fafafa;
+  border: 1px solid #eeeeee;
+  border-radius: 8px;
+}
+
+.bingkaiPreviewAvatar {
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  background-color: #f3ece7;
+  border: 1px solid #e2d3c8;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.bingkaiPreviewAvatar img {
+  width: 26px;
+  height: 26px;
+  object-fit: cover;
+}
+
+.bingkaiPreviewAvatar img.fotoCustom {
+  width: 100%;
+  height: 100%;
+}
+
+.infoUploadAvatar {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.inputFileAvatar {
+  font-size: 12px;
+  color: #444444;
+}
+
+.teksBantuan {
+  font-size: 11px;
+  color: #777777;
+}
+
+.gridForm {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px 18px;
+}
+
+.kolomPenuh {
+  grid-column: 1 / -1;
+}
+
+.formGroup {
+  display: flex;
+  flex-direction: column;
+}
+
+.labelForm {
+  display: block;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #222222;
+  margin-bottom: 6px;
+}
+
+.inputField {
+  width: 100%;
+  background-color: white;
+  border: 1px solid #cccccc;
+  border-radius: 6px;
+  padding: 9px 12px;
+  font-size: 13px;
+  color: black;
+  outline: none;
+}
+
+.inputField:focus {
+  border-color: #5e2704;
+}
+
+.kotakPassword {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.kotakPassword .inputField {
+  padding-right: 38px;
+}
+
+.buttonLihatPass {
+  position: absolute;
+  right: 8px;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  padding: 4px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.buttonLihatPass img {
+  width: 16px;
+  height: 16px;
+}
+
+.errorMsg {
+  display: none;
+  margin-top: 14px;
+  font-size: 12px;
+  color: #d93838;
+  background-color: #fdecec;
+  border: 1px solid #f5c6c6;
+  padding: 8px 12px;
+  border-radius: 6px;
+}
+
+.errorMsg.show {
+  display: block;
+}
+
+.modalActions {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 10px;
+  margin-top: 20px;
+  padding-top: 14px;
+  border-top: 1px solid #eeeeee;
+}
+
+.buttonBatal,
+.buttonSimpan {
+  min-width: 120px;
+  padding: 9px 18px;
+  border-radius: 6px;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.buttonBatal {
+  background-color: white;
+  color: #5e2704;
+  border: 1px solid #5e2704;
+}
+
+.buttonBatal:hover {
+  background-color: #f3ece7;
+}
+
+.buttonSimpan {
+  background-color: #5e2704;
+  color: white;
+  border: 1px solid #5e2704;
+}
+
+.buttonSimpan:hover {
+  background-color: #4a1e03;
+  border-color: #4a1e03;
+}
+
+.modalStatus {
+  max-width: 375px;
+  text-align: center;
+  padding: 24px 22px;
+}
+
+.ikonStatus {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background-color: #fdecec;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 12px;
+}
+
+.ikonStatus img {
+  width: 22px;
+  height: 22px;
+}
+
+.ikonStatus.modeAktif {
+  background-color: #e6f5ec;
+}
+
+.modalStatus h4 {
+  font-size: 16px;
+  font-weight: 600;
+  color: black;
+  margin-bottom: 6px;
+}
+
+.teksStatus {
+  font-size: 13px;
+  line-height: 1.5;
+  color: #555555;
+  margin-bottom: 18px;
+}
+
+.teksStatus strong {
+  color: black;
+}
+
+.aksiStatus {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+}
+
+.aksiStatus button {
+  flex: 1;
+  padding: 9px 14px;
+  border-radius: 6px;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.buttonBatalStatus {
+  background-color: #f2f2f2;
+  color: black;
+  border: 1px solid #d5d5d5;
+}
+
+.buttonBatalStatus:hover {
+  background-color: #e6e6e6;
+}
+
+.buttonKonfirmStatus {
+  background-color: #d93838;
+  color: white;
+  border: 1px solid #d93838;
+}
+
+.buttonKonfirmStatus:hover {
+  background-color: #b92b2b;
+}
+
+.buttonKonfirmStatus.modeAktif {
+  background-color: #1f7a44;
+  border-color: #1f7a44;
+}
+
+.buttonKonfirmStatus.modeAktif:hover {
+  background-color: #176135;
+}
+
+.toastNotif {
+  position: fixed;
+  bottom: 24px;
+  right: 28px;
+  background-color: #222222;
+  color: white;
+  padding: 11px 16px;
+  border-radius: 8px;
+  font-size: 13px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  opacity: 0;
+  pointer-events: none;
+  z-index: 100;
+}
+
+.toastNotif img {
+  width: 16px;
+  height: 16px;
+}
+
+.toastNotif.show {
+  opacity: 1;
+}

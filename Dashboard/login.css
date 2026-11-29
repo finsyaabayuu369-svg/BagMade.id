@@ -1,0 +1,212 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Tahoma, Verdana, sans-serif;
+}
+
+body {
+  background-color: #5e2704;
+  color: black;
+  min-height: 100vh;
+}
+
+.halamanLogin {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px 16px;
+  background-color: #5e2704;
+}
+
+.kartuLogin {
+  background-color: white;
+  width: 100%;
+  max-width: 460px;
+  border: 1px solid #dddddd;
+  border-radius: 10px;
+  padding: 36px 38px 34px;
+}
+
+.bagianLogo {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  margin-bottom: 24px;
+}
+
+.bingkaiLogo {
+  width: 74px;
+  height: 74px;
+  border-radius: 50%;
+  overflow: hidden;
+  background-color: #f4f4f4;
+  border: 1px solid #e5e5e5;
+  margin-bottom: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.bingkaiLogo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scale(1.6);
+}
+
+.bagianLogo h1 {
+  font-size: 20px;
+  font-weight: bold;
+  color: #5e2704;
+}
+
+.bagianLogo p {
+  font-size: 13px;
+  color: #666666;
+  margin-top: 3px;
+}
+
+.formLogin {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.formGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.labelForm {
+  font-size: 13px;
+  font-weight: 600;
+  color: #222222;
+}
+
+.kotakInput {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background-color: white;
+  border: 1px solid #cccccc;
+  border-radius: 6px;
+  padding: 0 12px;
+}
+
+.kotakInput:focus-within {
+  border-color: #5e2704;
+}
+
+.ikonInput {
+  width: 16px;
+  height: 16px;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+.kotakInput input {
+  width: 100%;
+  border: none;
+  outline: none;
+  background: transparent;
+  padding: 10px 0;
+  font-size: 13px;
+  color: black;
+}
+
+.kotakInput input::placeholder {
+  color: #888888;
+}
+
+.opsiForm {
+  display: flex;
+  align-items: center;
+  margin-top: -4px;
+}
+
+.labelCheckbox {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12.5px;
+  color: #555555;
+  cursor: pointer;
+}
+
+.labelCheckbox input[type="checkbox"] {
+  width: 15px;
+  height: 15px;
+  accent-color: #5e2704;
+  cursor: pointer;
+}
+
+.errorMsg {
+  display: none;
+  font-size: 12px;
+  color: #d93838;
+  background-color: #fdecec;
+  border: 1px solid #f5c6c6;
+  padding: 9px 12px;
+  border-radius: 6px;
+}
+
+.errorMsg.show {
+  display: block;
+}
+
+.aksiForm {
+  display: flex;
+  justify-content: center;
+  margin-top: 6px;
+}
+
+.buttonLogin {
+  width: 100%;
+  padding: 10px 20px;
+  border: none;
+  border-radius: 20px;
+  background-color: #5e2704;
+  color: white;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.buttonLogin:hover {
+  background-color: #4a1e03;
+}
+
+.buttonLogin:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+.toastNotif {
+  position: fixed;
+  bottom: 24px;
+  right: 28px;
+  background-color: #222222;
+  color: white;
+  padding: 11px 16px;
+  border-radius: 8px;
+  font-size: 13px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  opacity: 0;
+  pointer-events: none;
+  z-index: 100;
+}
+
+.toastNotif img {
+  width: 16px;
+  height: 16px;
+}
+
+.toastNotif.show {
+  opacity: 1;
+}

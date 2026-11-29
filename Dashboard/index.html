@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="referrer" content="no-referrer">
+  <title>Login Admin - BagMade.ID</title>
+  <link rel="stylesheet" href="login.css?v=2">
+</head>
+<body>
+
+  <main class="halamanLogin">
+    <div class="kartuLogin">
+      <div class="bagianLogo">
+        <div class="bingkaiLogo">
+          <img src="https://lh3.googleusercontent.com/pw/AP1GczP9BzaoxveuD6I7KdV3UGe9rPxLsf0n3RD-QO8b1qwJhsmuGClp14-beVSubNQTBL7YgeMLhk3hhfZ_baVFasHD-oigjVLqc51xsQ8jfkF4iVgIBWPNVErz9cy614YfRn7BiRP3NbXEHrYmhO7xTTlTiQ=w500-h500-s-no-gm?authuser=0" alt="Logo BagMade.ID">
+        </div>
+        <h1>BagMade.ID</h1>
+        <p>Masuk ke Dashboard Admin</p>
+      </div>
+
+      <form id="formLogin" class="formLogin" novalidate>
+        <div class="formGroup">
+          <label for="inputEmail" class="labelForm">Email</label>
+          <div class="kotakInput">
+            <img src="https://api.iconify.design/lucide/mail.svg?color=%235e2704" alt="Email" class="ikonInput">
+            <input
+              type="email"
+              id="inputEmail"
+              placeholder="Masukkan Email"
+              autocomplete="email"
+              required
+            >
+          </div>
+        </div>
+
+        <div class="formGroup">
+          <label for="inputPassword" class="labelForm">Password</label>
+          <div class="kotakInput">
+            <img src="https://api.iconify.design/lucide/lock.svg?color=%235e2704" alt="Password" class="ikonInput">
+            <input
+              type="password"
+              id="inputPassword"
+              placeholder="Masukkan Password"
+              autocomplete="current-password"
+              required
+            >
+          </div>
+        </div>
+
+        <div class="opsiForm">
+          <label class="labelCheckbox" for="cekPassword">
+            <input type="checkbox" id="cekPassword">
+            <span>Tampilkan Password</span>
+          </label>
+        </div>
+
+        <p class="errorMsg" id="pesanError"></p>
+
+        <div class="aksiForm">
+          <button type="submit" class="buttonLogin" id="buttonLogin">Login</button>
+        </div>
+      </form>
+    </div>
+  </main>
+
+  <div class="toastNotif" id="toastNotif">
+    <img src="https://api.iconify.design/lucide/check-circle.svg?color=%234ade80" alt="Berhasil">
+    <span id="toastText">Login berhasil! Mengalihkan...</span>
+  </div>
+
+  <script src="login.js?v=2"></script>
+</body>
+</html>

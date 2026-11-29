@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="referrer" content="no-referrer">
+  <title>Laporan Penjualan - BagMade.ID</title>
+  <link rel="stylesheet" href="laporan_penjualan.css?v=3">
+</head>
+<body>
+
+  <div class="wadahUtama">
+    <aside class="sidebar">
+      <div class="Logo">
+        <div class="bingkaiLogo">
+          <img src="https://lh3.googleusercontent.com/pw/AP1GczP9BzaoxveuD6I7KdV3UGe9rPxLsf0n3RD-QO8b1qwJhsmuGClp14-beVSubNQTBL7YgeMLhk3hhfZ_baVFasHD-oigjVLqc51xsQ8jfkF4iVgIBWPNVErz9cy614YfRn7BiRP3NbXEHrYmhO7xTTlTiQ=w500-h500-s-no-gm?authuser=0" alt="Logo BagMade.ID">
+        </div>
+        <h1>BagMade.ID</h1>
+      </div>
+
+      <nav class="Navbar">
+        <a href="../Ringkasan_dashboard/ringkasan.html" class="itemNavbar">
+          <img src="https://api.iconify.design/lucide/layout-dashboard.svg?color=%23ffffff" alt="Ringkasan Dashboard" class="ikonNavbar">
+          <span>Ringkasan Dashboard</span>
+        </a>
+        <a href="../kelola_produk/kelola_produk.html" class="itemNavbar">
+          <img src="https://api.iconify.design/lucide/shopping-bag.svg?color=%23ffffff" alt="Kelola Produk" class="ikonNavbar">
+          <span>Kelola Produk</span>
+        </a>
+        <a href="../kelola_transaksi/kelola_transaksi.html" class="itemNavbar">
+          <img src="https://api.iconify.design/lucide/file-text.svg?color=%23ffffff" alt="Kelola Transaksi" class="ikonNavbar">
+          <span>Kelola Transaksi</span>
+        </a>
+        <a href="../kelola_akun/kelola_akun.html" class="itemNavbar">
+          <img src="https://api.iconify.design/lucide/users.svg?color=%23ffffff" alt="Kelola Akun" class="ikonNavbar">
+          <span>Kelola Akun</span>
+        </a>
+        <a href="laporan_penjualan.html" class="itemNavbar aktif">
+          <img src="https://api.iconify.design/lucide/wallet.svg?color=%23ffffff" alt="Laporan Penjualan" class="ikonNavbar">
+          <span>Laporan Penjualan</span>
+        </a>
+      </nav>
+
+      <div class="bawahNavbar">
+        <a href="../halaman_login/login.html" class="itemNavbar tombolKeluar">
+          <img src="https://api.iconify.design/lucide/log-out.svg?color=%23ffffff" alt="Logout" class="ikonNavbar">
+          <span>Logout</span>
+        </a>
+      </div>
+    </aside>
+
+    <main class="mainContent">
+      <div class="kopCetak">
+        <h2>Laporan Penjualan BagMade.ID</h2>
+        <p>Periode: <strong id="cetakPeriode">Semua Tanggal</strong> | Metode: <strong>QRIS</strong> | Dicetak pada: <span id="cetakTanggal">-</span></p>
+      </div>
+
+      <header class="judulHalaman">
+        <h2>Laporan Penjualan</h2>
+        <p>Riwayat pembayaran QRIS pesanan BagMade.ID beserta ekspor laporan ke PDF</p>
+      </header>
+
+      <section class="bagianTabel">
+        <div class="atasTabel">
+          <h3>Daftar Data Pembayaran</h3>
+        </div>
+
+        <div class="filterBar">
+          <div class="searchBox">
+            <img src="https://api.iconify.design/lucide/search.svg?color=%23666666" alt="Cari" class="ikonCari">
+            <input type="text" id="inputCari" placeholder="Cari kode, referensi, nama...">
+          </div>
+
+          <div class="filterTanggal">
+            <div class="kotakTanggal">
+              <img src="https://api.iconify.design/lucide/calendar.svg?color=%235e2704" alt="Tanggal Mulai" class="ikonTanggal">
+              <input type="date" id="tanggalMulai" aria-label="Tanggal Mulai">
+            </div>
+
+            <span class="panahTanggal">&rarr;</span>
+
+            <div class="kotakTanggal">
+              <img src="https://api.iconify.design/lucide/calendar.svg?color=%235e2704" alt="Tanggal Akhir" class="ikonTanggal">
+              <input type="date" id="tanggalAkhir" aria-label="Tanggal Akhir">
+            </div>
+
+            <button type="button" class="buttonReset" id="buttonResetFilter" title="Reset Filter Tanggal">
+              <img src="https://api.iconify.design/lucide/rotate-ccw.svg?color=%23555555" alt="Reset">
+            </button>
+          </div>
+
+          <button type="button" class="buttonEkspor" id="buttonEksporData" title="Ekspor Laporan PDF">
+            <img src="https://api.iconify.design/lucide/file-down.svg?color=%23ffffff" alt="Ekspor PDF" class="ikonButton">
+            <span>Ekspor PDF</span>
+          </button>
+        </div>
+
+        <div class="wadahTabel">
+          <div class="geserTabel">
+            <table class="tabelData">
+              <thead>
+                <tr>
+                  <th>Kode &amp; Referensi</th>
+                  <th>Nama Lengkap</th>
+                  <th>Produk</th>
+                  <th>Waktu Bayar</th>
+                  <th>Metode &amp; Status</th>
+                  <th>Jumlah Bayar</th>
+                </tr>
+              </thead>
+              <tbody id="isiTabelLaporan">
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="ringkasanCetak">
+          <div class="barisCetak">
+            <span>Jumlah Pembayaran</span>
+            <strong id="cetakTotalTransaksi">0 Transaksi</strong>
+          </div>
+          <div class="barisCetak">
+            <span>Total Produk Terjual</span>
+            <strong id="cetakTotalProduk">0 pcs</strong>
+          </div>
+          <div class="barisCetak totalCetak">
+            <span>Total Pendapatan</span>
+            <strong id="cetakTotalPendapatan">Rp 0</strong>
+          </div>
+        </div>
+
+        <div class="pagination">
+          <button class="buttonPage" type="button">
+            <img src="https://api.iconify.design/lucide/chevron-left.svg?color=%23333333" alt="Sebelumnya" class="ikonHalaman">
+          </button>
+          <button class="buttonPage aktif" type="button">1</button>
+          <button class="buttonPage" type="button">
+            <img src="https://api.iconify.design/lucide/chevron-right.svg?color=%23333333" alt="Berikutnya" class="ikonHalaman">
+          </button>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div class="modalOverlay" id="modalEkspor">
+    <div class="modalBox modalEkspor">
+      <div class="modalHeader">
+        <div>
+          <h4>Ekspor Laporan PDF</h4>
+          <p class="modalSubtitle">Periksa ringkasan pembayaran periode ini sebelum menyimpan PDF.</p>
+        </div>
+        <button type="button" class="buttonClose" id="buttonCloseEkspor" title="Tutup">
+          <img src="https://api.iconify.design/lucide/x.svg?color=%23555555" alt="Tutup">
+        </button>
+      </div>
+
+      <div class="ringkasanEkspor">
+        <div class="barisEkspor">
+          <span>Periode Tanggal</span>
+          <strong id="eksporPeriode">Semua Tanggal</strong>
+        </div>
+        <div class="barisEkspor">
+          <span>Metode Pembayaran</span>
+          <strong>QRIS</strong>
+        </div>
+        <div class="barisEkspor">
+          <span>Jumlah Transaksi</span>
+          <strong id="eksporJumlah">0 Transaksi</strong>
+        </div>
+        <div class="barisEkspor">
+          <span>Total Produk Terjual</span>
+          <strong id="eksporTotalProduk">0 pcs</strong>
+        </div>
+        <div class="barisEkspor totalEkspor">
+          <span>Total Pendapatan</span>
+          <strong id="eksporPendapatan">Rp 0</strong>
+        </div>
+      </div>
+
+      <div class="aksiEkspor">
+        <button type="button" class="buttonBatal" id="buttonBatalEkspor">Batal</button>
+        <button type="button" class="buttonPdf" id="buttonSimpanPdf">
+          <img src="https://api.iconify.design/lucide/file-down.svg?color=%23ffffff" alt="PDF" class="ikonButton">
+          <span>Simpan PDF</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toastNotif" id="toastNotif">
+    <img src="https://api.iconify.design/lucide/check-circle.svg?color=%234ade80" alt="Notifikasi" id="toastIcon">
+    <span id="toastText">Laporan PDF siap disimpan</span>
+  </div>
+
+  <script src="laporan_penjualan.js?v=3"></script>
+</body>
+</html>
